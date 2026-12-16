@@ -2,5 +2,13 @@
   "schema": 1,
   "app": "Sporty",
   "note": "Hanya hash SHA-256 key yang disimpan, bukan key asli.",
-  "licenses": []
+  "licenses": [
+    {
+      "deviceId": "SPT-0726A3D7CC494C2D",
+      "keyHash": "7a1bfdccc5d659bc3f0021af961ba07e11786ad41be400d0f9dfe03e4231af06",
+      "active": true,
+      "activatedAt": "2026-12-16T15:56:36.011Z",
+      "revokedAt": null
+    }
+  ]
 }
