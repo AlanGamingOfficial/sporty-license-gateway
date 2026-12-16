@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#080b10" />
-  <title>Sporty · Owner Panel</title>
+  <title>Nezlan Store Sporty · Owner Panel</title>
   <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
@@ -15,8 +15,8 @@
   <main class="shell">
     <header class="topbar">
       <div class="brand">
-        <span class="brand-mark">S</span>
-        <div class="brand-text"><strong>Sporty</strong><small>Owner Panel</small></div>
+        <span class="brand-mark"><img src="./assets/logo.jpg" alt="Nezlan Store Sporty" /></span>
+        <div class="brand-text"><strong>Nezlan Store Sporty</strong><small>Owner Panel</small></div>
       </div>
       <a class="badge" href="./index.html">← ke halaman verifikasi</a>
     </header>
@@ -46,7 +46,20 @@
           <button class="btn btn-ghost" id="copyKeyBtn" type="button">Salin Key</button>
         </div>
 
-        <p class="hint">Key asli tidak disimpan di repo. Yang dikirim ke workflow hanya hash SHA-256-nya.</p>
+        <label class="check-line"><input type="checkbox" id="expUnlimited" /> Tanpa batas waktu</label>
+        <div class="expiry-grid" id="expiryGrid" style="margin-top:10px">
+          <label class="field" for="expDay"><span>Tanggal</span><div class="input-wrap"><select id="expDay"></select></div></label>
+          <label class="field" for="expMonth"><span>Bulan</span><div class="input-wrap"><select id="expMonth"></select></div></label>
+          <label class="field" for="expYear"><span>Tahun</span><div class="input-wrap"><select id="expYear"></select></div></label>
+          <label class="field" for="expHour"><span>Jam</span><div class="input-wrap"><select id="expHour"></select></div></label>
+        </div>
+        <label class="field" id="expMinuteField" for="expMinute" style="max-width:180px">
+          <span>Menit</span>
+          <div class="input-wrap"><select id="expMinute"></select></div>
+        </label>
+        <div class="expiry-preview">Berlaku sampai: <strong id="expPreview">—</strong></div>
+
+        <p class="hint">Key asli tidak disimpan di repo. Yang dikirim ke workflow hanya hash SHA-256-nya. Kosongkan expired untuk lisensi tanpa batas waktu.</p>
       </section>
 
       <section class="card">
@@ -73,7 +86,7 @@
       <button class="btn btn-ghost" id="refreshBtn" type="button" style="width:100%;margin-top:12px">Refresh Registry</button>
     </section>
 
-    <footer class="foot"><span>© 2026 Sporty · Owner Panel</span><span>Privasi key tetap di owner.</span></footer>
+    <footer class="foot"><span>© 2026 Nezlan Store Sporty · Owner Panel</span><span>Privasi key tetap di owner.</span></footer>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>

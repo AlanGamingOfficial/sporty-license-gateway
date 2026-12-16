@@ -1,4 +1,4 @@
-name: Sporty · Aktivasi Lisensi
+name: Nezlan Store Sporty · Aktivasi Lisensi
 
 on:
   workflow_dispatch:
@@ -19,6 +19,10 @@ on:
         description: "Key lisensi (wajib saat activate, kosongkan saat revoke)"
         required: false
         type: string
+      expires_at:
+        description: "Masa berlaku ISO (contoh: 2027-01-31T23:59. kosongkan = tanpa batas)"
+        required: false
+        type: string
 
 permissions:
   contents: write
@@ -33,13 +37,14 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
 
       - name: Update registry
         env:
           DEVICE_ID: ${{ inputs.device_id }}
           ACTION: ${{ inputs.action }}
           LICENSE_KEY: ${{ inputs.key }}
+          EXPIRES_AT: ${{ inputs.expires_at }}
         run: node scripts/update-license.mjs
 
       - name: Commit perubahan

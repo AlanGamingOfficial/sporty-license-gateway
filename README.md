@@ -1,4 +1,4 @@
-# Sporty · License Gateway
+# Nezlan Store Sporty · License Gateway
 
 Model UI verifikasi lisensi berbasis Device ID + panel owner via GitHub Actions.
 
@@ -7,8 +7,16 @@ Model UI verifikasi lisensi berbasis Device ID + panel owner via GitHub Actions.
 1. User membuka `index.html`. Device ID otomatis dibuat/dibaca (dari WebView bridge `SportyBridge.getDeviceId()` atau `localStorage`).
 2. User klik **Salin Device ID** → **Kontak Owner** (WhatsApp `089510293489`) mengirim Device ID.
 3. Owner buka `panel.html`, tempel Device ID, klik **Generate Key**, salin key, kirim ke user via WhatsApp.
-4. Owner jalankan workflow GitHub `activate.yml` (dari panel atau `gh workflow run`) untuk menyimpan **hash SHA-256** key ke `data/licenses.json`.
-5. User memasukkan key di halaman verifikasi → klik **Verifikasi Lisensi**. Jika Device ID aktif & hash cocok, tombol **Masuk Sporty** aktif.
+4. Di panel owner, tentukan **Tanggal / Bulan / Tahun / Jam** expired (atau centang *Tanpa batas waktu*), lalu jalankan workflow GitHub `activate.yml` untuk menyimpan **hash SHA-256** key dan `expiresAt` ke `data/licenses.json`.
+5. User memasukkan key di halaman verifikasi → klik **Verifikasi Lisensi**. Jika Device ID aktif, belum expired, dan hash cocok, tombol **Masuk Nezlan Store Sporty** aktif. Jika sudah lewat masa berlaku, user diminta menghubungi owner untuk perpanjang.
+
+Contoh perintah dengan expired:
+
+```bash
+gh workflow run activate.yml -R AlanGamingOfficial/sporty-license-gateway \
+  -f device_id='SPT-...' -f action=activate -f key='SPTY-....-....-....' \
+  -f expires_at='2027-01-31T23:59'
+```
 
 ## Deploy
 

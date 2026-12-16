@@ -81,12 +81,12 @@
     $("enterPulse").className = "pulse" + (active ? " active" : "");
     $("enterTitle").textContent = active ? "Akses siap" : "Akses terkunci";
     $("enterSub").textContent = active
-      ? "Lisensi terverifikasi. Silakan masuk ke Sporty."
+      ? "Lisensi terverifikasi. Silakan masuk ke Nezlan Store Sporty."
       : "Aktifkan lisensi untuk membuka tombol masuk.";
   }
 
   function openWhatsApp() {
-    const text = "Halo Owner, saya ingin mengaktifkan lisensi Sporty.\nDevice ID: " + state.deviceId;
+    const text = "Halo Owner, saya ingin mengaktifkan lisensi Nezlan Store Sporty.\nDevice ID: " + state.deviceId;
     window.open("https://wa.me/" + normalizeWA(CFG.ownerWhatsApp) + "?text=" + encodeURIComponent(text), "_blank");
   }
 
@@ -108,11 +108,17 @@
       const entry = (data.licenses || []).find((l) => l.deviceId === state.deviceId);
       const hash = await sha256(key);
 
-      if (entry && entry.active && entry.keyHash === hash) {
+      const expired = !!(entry && entry.expiresAt && Date.parse(entry.expiresAt) <= Date.now());
+
+      if (entry && expired) {
+        setAccess(false);
+        setResult("error", "Lisensi kedaluwarsa pada " +
+          new Date(entry.expiresAt).toLocaleString("id-ID") + ". Hubungi owner untuk perpanjang.");
+      } else if (entry && entry.active && entry.keyHash === hash) {
         state.key = key;
         localStorage.setItem("sporty.key", key);
         setAccess(true);
-        setResult("ok", "Lisensi aktif. Device ID dan key cocok. Selamat menggunakan Sporty.");
+        setResult("ok", "Lisensi aktif. Device ID dan key cocok. Selamat menggunakan Nezlan Store Sporty.");
         if (!auto) toast("Lisensi berhasil diverifikasi");
       } else if (entry && entry.active) {
         setAccess(false);
@@ -141,7 +147,7 @@
     } else {
       window.location.href = "sporty://open";
     }
-    toast("Membuka Sporty…");
+    toast("Membuka Nezlan Store Sporty…");
   }
 
   function init() {

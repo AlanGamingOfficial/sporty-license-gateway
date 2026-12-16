@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "app": "Sporty",
+  "app": "Nezlan Store Sporty",
   "note": "Hanya hash SHA-256 key yang disimpan, bukan key asli.",
   "licenses": [
     {
@@ -8,6 +8,7 @@
       "keyHash": "7a1bfdccc5d659bc3f0021af961ba07e11786ad41be400d0f9dfe03e4231af06",
       "active": true,
       "activatedAt": "2026-12-16T15:56:36.011Z",
+      "expiresAt": null,
       "revokedAt": null
     }
   ]
