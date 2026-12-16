@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#080b10" />
+  <title>Sporty · Owner Panel</title>
+  <link rel="stylesheet" href="./assets/styles.css" />
+</head>
+<body>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="orb orb-a" aria-hidden="true"></div>
+  <div class="orb orb-b" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark">S</span>
+        <div class="brand-text"><strong>Sporty</strong><small>Owner Panel</small></div>
+      </div>
+      <a class="badge" href="./index.html">← ke halaman verifikasi</a>
+    </header>
+
+    <section class="hero">
+      <p class="eyebrow">PANEL OWNER · KONTROL AKTIVASI</p>
+      <h1>Aktivasi lisensi<br /><span>per device.</span></h1>
+      <p class="sub">Terima Device ID dari user via WhatsApp, generate key, lalu jalankan workflow GitHub untuk mendaftarkan hash key ke registry.</p>
+    </section>
+
+    <div class="layout">
+      <section class="card">
+        <div class="card-head"><div class="step">01</div><div><h2>Data aktivasi</h2><p>Isi device ID & buat key lisensi.</p></div></div>
+
+        <label class="field" for="pDevice">
+          <span>Device ID (dari user)</span>
+          <div class="input-wrap"><input id="pDevice" type="text" placeholder="SPT-XXXXXXXXXXXXXXXX" autocomplete="off" spellcheck="false" /></div>
+        </label>
+
+        <label class="field" for="pKey">
+          <span>Key Lisensi</span>
+          <div class="input-wrap"><input id="pKey" type="text" placeholder="SPTY-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" /></div>
+        </label>
+
+        <div class="device-actions">
+          <button class="btn btn-primary" id="genBtn" type="button">Generate Key</button>
+          <button class="btn btn-ghost" id="copyKeyBtn" type="button">Salin Key</button>
+        </div>
+
+        <p class="hint">Key asli tidak disimpan di repo. Yang dikirim ke workflow hanya hash SHA-256-nya.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><div class="step">02</div><div><h2>Jalankan workflow</h2><p>Aktifkan atau nonaktifkan device.</p></div></div>
+
+        <div class="device-actions" style="grid-template-columns:1fr">
+          <button class="btn btn-verify" id="activateBtn" type="button">Buat perintah AKTIFKAN</button>
+          <button class="btn btn-ghost" id="revokeBtn" type="button">Buat perintah NONAKTIFKAN</button>
+        </div>
+
+        <label class="field" for="pCommand" style="margin-top:18px">
+          <span>Perintah GitHub CLI</span>
+          <div class="input-wrap"><input id="pCommand" type="text" readonly /></div>
+        </label>
+
+        <button class="btn btn-ghost" id="copyCmdBtn" type="button" style="width:100%">Salin Perintah</button>
+        <p class="hint">Jalankan di terminal: <code>gh auth login</code> lalu tempel perintah di atas. Atau buka tab Actions di repo dan isi input secara manual.</p>
+      </section>
+    </div>
+
+    <section class="card" style="margin-top:18px">
+      <div class="card-head"><div class="step">03</div><div><h2>Registry terdaftar</h2><p>Data lisensi yang saat ini aktif.</p></div></div>
+      <div class="result" id="registry" role="status">Memuat registry…</div>
+      <button class="btn btn-ghost" id="refreshBtn" type="button" style="width:100%;margin-top:12px">Refresh Registry</button>
+    </section>
+
+    <footer class="foot"><span>© 2026 Sporty · Owner Panel</span><span>Privasi key tetap di owner.</span></footer>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./assets/config.js"></script>
+  <script src="./assets/panel.js"></script>
+</body>
+</html>
